@@ -1,0 +1,822 @@
+/* ===== Cute Love Story Book ===== */
+:root {
+    --color-pink: #ffb6c1;
+    --color-pink-dark: #ff69b4;
+    --color-rose: #e91e63;
+    --color-rose-light: #f8bbd9;
+    --color-cream: #fff8f0;
+    --color-paper: #fef9f5;
+    --color-brown: #8b4513;
+    --color-brown-light: #a0522d;
+    --color-mint: #b5e7d4;
+    --color-lavender: #e6d5f5;
+    --color-gold: #ffd700;
+    --shadow-soft: 0 4px 15px rgba(0,0,0,0.1);
+    --shadow-book: 0 10px 40px rgba(0,0,0,0.15);
+    --font-cute: 'Gaegu', 'Patrick Hand', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Remove tap highlight on mobile */
+button, .sticker, .trait-card, .toc-item, .toc-button {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-cute);
+    background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #ffeef2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== Book Shelf ===== */
+.book-shelf {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* ===== Book Container ===== */
+.book-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    min-height: 600px;
+    perspective: 2000px;
+}
+
+.book-container.open .book-cover {
+    transform-style: preserve-3d;
+}
+
+/* ===== Book Cover (Closed State) ===== */
+.book-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-pink) 0%, var(--color-rose-light) 50%, var(--color-pink-dark) 100%);
+    border-radius: 8px 20px 20px 8px;
+    box-shadow: var(--shadow-book), inset 0 0 0 3px rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: left center;
+}
+
+.book-container.open .book-cover {
+    transform: rotateY(-160deg);
+    pointer-events: none;
+}
+
+.cover-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.cover-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.cover-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 2rem;
+}
+
+.open-book-btn {
+    font-family: var(--font-cute);
+    font-size: 1.3rem;
+    padding: 0.8rem 2rem;
+    background: white;
+    color: var(--color-rose);
+    border: 3px solid white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.open-book-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.open-book-btn:active {
+    transform: scale(0.98);
+}
+
+.cover-stickers {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+}
+
+.cover-stickers .sticker {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.cover-stickers .sticker:hover {
+    transform: scale(1.3) rotate(10deg);
+}
+
+/* ===== Book Spine ===== */
+.book-spine {
+    position: absolute;
+    left: -15px;
+    top: 10%;
+    width: 15px;
+    height: 80%;
+    background: linear-gradient(90deg, var(--color-brown-light), var(--color-brown));
+    border-radius: 5px 0 0 5px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+}
+
+/* ===== Book Pages ===== */
+.book-pages {
+    position: relative;
+    width: 100%;
+    min-height: 580px;
+    background: var(--color-paper);
+    border-radius: 0 12px 12px 0;
+    box-shadow: var(--shadow-book), inset 0 0 0 1px rgba(139, 69, 19, 0.1);
+    overflow: hidden;
+    display: none;
+}
+
+.book-container.open .book-pages {
+    display: block;
+}
+
+/* ===== Page Navigation ===== */
+.book-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(180deg, rgba(255,182,193,0.3) 0%, transparent 100%);
+    border-bottom: 2px dashed rgba(255,105,180,0.3);
+}
+
+.nav-btn {
+    font-family: var(--font-cute);
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid var(--color-pink);
+    background: white;
+    color: var(--color-rose);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: var(--color-pink);
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-indicator {
+    font-size: 1.2rem;
+    color: var(--color-brown-light);
+}
+
+.swipe-hint {
+    display: none;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-left: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .swipe-hint {
+        display: inline;
+    }
+}
+
+/* ===== Pages Container ===== */
+.pages-container {
+    position: relative;
+    min-height: 500px;
+}
+
+/* ===== Individual Page ===== */
+.page {
+    display: none;
+    padding: 2rem;
+    animation: pageIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.page-paper {
+    position: relative;
+    background: linear-gradient(180deg, var(--color-paper) 0%, #fdf5f0 100%);
+    min-height: 450px;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 2px solid rgba(255,182,193,0.5);
+    box-shadow: inset 0 0 20px rgba(255,105,180,0.05);
+}
+
+/* ===== Stickers ===== */
+.sticker {
+    position: absolute;
+    font-size: 2rem;
+    cursor: grab;
+    user-select: none;
+    z-index: 5;
+    transition: transform 0.2s ease;
+    touch-action: none;
+}
+
+.sticker:active {
+    cursor: grabbing;
+}
+
+.sticker:hover {
+    transform: scale(1.2);
+}
+
+.sticker:active:not(.dragging) {
+    transform: scale(1.4);
+}
+
+.sticker-bounce {
+    animation: stickerBounce 2s ease-in-out infinite;
+}
+
+@keyframes stickerBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.sticker-wiggle {
+    animation: stickerWiggle 2.5s ease-in-out infinite;
+}
+
+@keyframes stickerWiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.sticker-pop {
+    animation: stickerPop 3s ease-in-out infinite;
+}
+
+@keyframes stickerPop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.sticker.clicked {
+    animation: stickerClicked 0.5s ease;
+}
+
+@keyframes stickerClicked {
+    0% { transform: scale(1.2); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Chapter Badge ===== */
+.chapter-badge {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--color-rose);
+    background: rgba(255,182,193,0.5);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+/* ===== Story Content ===== */
+.page-paper h2 {
+    font-size: 1.8rem;
+    color: var(--color-rose);
+    margin-bottom: 1.5rem;
+}
+
+.story-content p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--color-brown);
+    margin-bottom: 1rem;
+}
+
+/* ===== Traits Grid ===== */
+.stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.trait-card {
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(255,182,193,0.4) 0%, rgba(230,213,245,0.4) 100%);
+    border: 2px solid rgba(255,105,180,0.3);
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.trait-card:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 5px 20px rgba(255,105,180,0.3);
+}
+
+.trait-card:active {
+    transform: scale(0.98);
+}
+
+/* ===== Letter Page ===== */
+.letter-page .letter-content {
+    margin-top: 1rem;
+}
+
+.letter-content h3 {
+    font-size: 1.5rem;
+    color: var(--color-rose);
+    margin-bottom: 1rem;
+}
+
+.letter-content p {
+    font-size: 1.1rem;
+    color: var(--color-brown);
+    margin-bottom: 1rem;
+}
+
+.letter-content .signature {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--color-rose);
+}
+
+/* ===== Final Page ===== */
+.final-page {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.final-title {
+    font-size: 2.5rem;
+    color: var(--color-rose);
+    margin: 1rem 0 0.5rem;
+}
+
+.final-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-brown-light);
+    margin-bottom: 2rem;
+}
+
+.final-stickers {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.final-stickers .sticker {
+    position: relative;
+    font-size: 2.5rem;
+}
+
+.book-end {
+    font-size: 1rem;
+    color: var(--color-brown);
+    margin-top: 1rem;
+}
+
+/* ===== TOC Button ===== */
+.toc-button {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 50px;
+    height: 50px;
+    background: var(--color-pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255,105,180,0.4);
+}
+
+.toc-button:hover {
+    transform: scale(1.1);
+    background: var(--color-rose);
+}
+
+/* ===== TOC Modal ===== */
+.toc-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.toc-modal.open {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.toc-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 350px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border: 3px solid var(--color-pink);
+}
+
+.toc-content h3 {
+    color: var(--color-rose);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.toc-item {
+    font-family: var(--font-cute);
+    font-size: 1rem;
+    padding: 0.8rem;
+    text-align: left;
+    background: rgba(255,182,193,0.3);
+    border: 2px solid rgba(255,105,180,0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toc-item:hover {
+    background: var(--color-pink);
+    color: white;
+    transform: translateX(5px);
+}
+
+.toc-close {
+    font-family: var(--font-cute);
+    font-size: 1.1rem;
+    padding: 0.5rem 1.5rem;
+    background: var(--color-rose);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ===== Sticker Popup ===== */
+.sticker-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border: 4px solid var(--color-pink);
+    z-index: 2000;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.sticker-popup.show {
+    transform: translate(-50%, -50%) scale(1);
+    animation: popupBounce 0.5s ease;
+}
+
+@keyframes popupBounce {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    70% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.popup-sticker {
+    font-size: 4rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.popup-text {
+    font-size: 1.2rem;
+    color: var(--color-rose);
+    text-align: center;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--color-brown);
+    font-size: 0.9rem;
+}
+
+.footer-hint {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.valentine-date {
+    margin-top: 0.3rem;
+    font-size: 0.8rem !important;
+}
+
+/* ===== Cover Swipe Hint ===== */
+.cover-swipe-hint {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 1rem;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .cover-swipe-hint {
+        display: block;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .book-shelf {
+        padding: 1rem;
+    }
+    
+    .book-container {
+        min-height: 520px;
+        max-width: 100%;
+    }
+    
+    .cover-title {
+        font-size: 2.5rem;
+    }
+    
+    .cover-subtitle {
+        font-size: 1rem;
+    }
+    
+    .open-book-btn {
+        font-size: 1.2rem;
+        padding: 0.7rem 1.5rem;
+        min-height: 44px;
+    }
+    
+    .cover-stickers .sticker {
+        font-size: 1.8rem;
+    }
+    
+    .book-pages {
+        min-height: 520px;
+    }
+    
+    .pages-container {
+        min-height: 420px;
+    }
+    
+    .page {
+        padding: 1.25rem;
+    }
+    
+    .page-paper {
+        min-height: 380px;
+        padding: 1.5rem;
+    }
+    
+    .page-paper h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .story-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    
+    .book-nav {
+        padding: 0.8rem;
+        gap: 1rem;
+    }
+    
+    .nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.5rem;
+    }
+    
+    .page-indicator {
+        font-size: 1rem;
+    }
+    
+    .toc-button {
+        width: 44px;
+        height: 44px;
+        bottom: 0.75rem;
+        right: 0.75rem;
+    }
+    
+    .toc-content {
+        margin: 1rem;
+        max-width: 100%;
+    }
+    
+    .sticker-popup {
+        width: 85%;
+        max-width: 280px;
+        padding: 1.5rem;
+    }
+    
+    .popup-sticker {
+        font-size: 3rem;
+    }
+    
+    .popup-text {
+        font-size: 1rem;
+    }
+    
+    .footer {
+        padding: 1rem;
+    }
+    
+    .footer-hint {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .book-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+    
+    .book-cover {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+    
+    .book-pages {
+        min-height: calc(100vh - 2rem);
+        min-height: calc(100dvh - 2rem);
+    }
+    
+    .cover-title {
+        font-size: 2rem;
+    }
+    
+    .cover-subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .page-paper {
+        padding: 1.25rem;
+        min-height: 340px;
+    }
+    
+    .stickers-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .trait-card {
+        padding: 0.9rem;
+        font-size: 1rem;
+    }
+    
+    .sticker {
+        font-size: 1.4rem;
+    }
+    
+    .final-title {
+        font-size: 2rem;
+    }
+    
+    .final-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .final-stickers .sticker {
+        font-size: 2rem;
+    }
+    
+    .book-spine {
+        left: -10px;
+        width: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cover-title {
+        font-size: 1.75rem;
+    }
+    
+    .page-paper h2 {
+        font-size: 1.3rem;
+    }
+    
+    .story-content p {
+        font-size: 1rem;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+    .book-shelf {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    
+    .toc-button {
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        right: max(0.75rem, env(safe-area-inset-right));
+    }
+    
+    .footer {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+}

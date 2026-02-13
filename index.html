@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Love Story Book | Valentine's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="book-shelf">
+        <div class="book-container">
+            <div class="book-spine"></div>
+            <div class="book-cover">
+                <div class="cover-content">
+                    <h1 class="cover-title">Our Love<br>Story</h1>
+                    <p class="cover-subtitle">A story written just for you</p>
+                    <button class="open-book-btn" id="openBook">Open Book ▼</button>
+                    <p class="cover-swipe-hint">← Swipe left to open</p>
+                    <div class="cover-stickers">
+                        <span class="sticker cover-s" data-sticker="❤️">❤️</span>
+                        <span class="sticker cover-s" data-sticker="⭐">⭐</span>
+                        <span class="sticker cover-s" data-sticker="🌸">🌸</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-pages" id="bookPages">
+                <nav class="book-nav">
+                    <button class="nav-btn prev" id="prevPage" aria-label="Previous page">‹</button>
+                    <span class="page-indicator">
+                        <span id="currentPage">1</span> / <span id="totalPages">8</span>
+                        <span class="swipe-hint"> ◀ Swipe ▶</span>
+                    </span>
+                    <button class="nav-btn next" id="nextPage" aria-label="Next page">›</button>
+                </nav>
+
+                <div class="pages-container">
+                    <!-- Page 1 -->
+                    <div class="page active" data-page="1">
+                        <div class="page-paper">
+                            <span class="sticker sticker-bounce" data-sticker="💕" style="top: 10%; left: 5%;">💕</span>
+                            <span class="sticker sticker-wiggle" data-sticker="✨" style="top: 15%; right: 8%;">✨</span>
+                            <span class="chapter-badge">Chapter 1</span>
+                            <h2>The Beginning</h2>
+                            <div class="story-content">
+                                <p>It started with a look... a smile... a moment that changed everything.</p>
+                                <p>From the first time we met, something beautiful began to bloom.</p>
+                                <p>Every second together felt like magic. Every word felt like a promise.</p>
+                            </div>
+                            <span class="sticker sticker-pop" data-sticker="💗" style="bottom: 15%; left: 10%;">💗</span>
+                            <span class="sticker sticker-bounce" data-sticker="🌷" style="bottom: 10%; right: 12%;">🌷</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 2 -->
+                    <div class="page" data-page="2">
+                        <div class="page-paper">
+                            <span class="sticker sticker-wiggle" data-sticker="💖" style="top: 8%; right: 15%;">💖</span>
+                            <span class="sticker sticker-bounce" data-sticker="🌟" style="top: 20%; left: 8%;">🌟</span>
+                            <span class="chapter-badge">Chapter 2</span>
+                            <h2>Growing Together</h2>
+                            <div class="story-content">
+                                <p>Through laughter and tears, we've woven our hearts together.</p>
+                                <p>Every adventure we've shared has made our bond stronger.</p>
+                                <p>You make ordinary moments extraordinary. You make every day worth living.</p>
+                            </div>
+                            <span class="sticker sticker-pop" data-sticker="💓" style="bottom: 20%; right: 8%;">💓</span>
+                            <span class="sticker sticker-bounce" data-sticker="🌺" style="bottom: 12%; left: 15%;">🌺</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 3 -->
+                    <div class="page" data-page="3">
+                        <div class="page-paper">
+                            <span class="sticker sticker-pop" data-sticker="💝" style="top: 12%; left: 12%;">💝</span>
+                            <span class="sticker sticker-bounce" data-sticker="🦋" style="top: 18%; right: 10%;">🦋</span>
+                            <span class="chapter-badge">Chapter 3</span>
+                            <h2>Our Favorite Moments</h2>
+                            <div class="story-content">
+                                <p>The small moments we share—staying up late talking, laughing until we cry.</p>
+                                <p>Our inside jokes. Our quiet mornings. Our wild adventures.</p>
+                                <p>Each memory is a treasure I hold close to my heart.</p>
+                            </div>
+                            <span class="sticker sticker-wiggle" data-sticker="🌸" style="bottom: 18%; left: 8%;">🌸</span>
+                            <span class="sticker sticker-bounce" data-sticker="💕" style="bottom: 8%; right: 15%;">💕</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 4 -->
+                    <div class="page" data-page="4">
+                        <div class="page-paper">
+                            <span class="sticker sticker-bounce" data-sticker="💜" style="top: 10%; right: 5%;">💜</span>
+                            <span class="sticker sticker-wiggle" data-sticker="⭐" style="top: 25%; left: 10%;">⭐</span>
+                            <span class="chapter-badge">Chapter 4</span>
+                            <h2>Why I Love You</h2>
+                            <div class="story-content">
+                                <p>I love the way you see the world. The way you make everyone around you feel special.</p>
+                                <p>I love your strength, your kindness, your beautiful soul.</p>
+                                <p>You inspire me to be better every single day.</p>
+                            </div>
+                            <span class="sticker sticker-pop" data-sticker="💗" style="bottom: 15%; left: 12%;">💗</span>
+                            <span class="sticker sticker-bounce" data-sticker="🌷" style="bottom: 10%; right: 10%;">🌷</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 5 -->
+                    <div class="page" data-page="5">
+                        <div class="page-paper">
+                            <span class="sticker sticker-wiggle" data-sticker="💖" style="top: 15%; left: 8%;">💖</span>
+                            <span class="sticker sticker-bounce" data-sticker="✨" style="top: 12%; right: 12%;">✨</span>
+                            <span class="chapter-badge">Chapter 5</span>
+                            <h2>Our Promises</h2>
+                            <div class="story-content">
+                                <p>I promise to always choose you. To stand by your side through everything.</p>
+                                <p>I promise to make you laugh, to hold you when you cry, to never take you for granted.</p>
+                                <p>Together, we'll write every chapter that comes next.</p>
+                            </div>
+                            <span class="sticker sticker-pop" data-sticker="💕" style="bottom: 20%; right: 5%;">💕</span>
+                            <span class="sticker sticker-bounce" data-sticker="💓" style="bottom: 8%; left: 18%;">💓</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 6 - Things I Love -->
+                    <div class="page" data-page="6">
+                        <div class="page-paper">
+                            <span class="sticker sticker-pop" data-sticker="❤️" style="top: 5%; left: 50%; transform: translateX(-50%);">❤️</span>
+                            <span class="chapter-badge">Little Reasons</span>
+                            <h2>Things I Love About You</h2>
+                            <div class="stickers-grid">
+                                <div class="trait-card" data-trait="smile">Your smile 😊</div>
+                                <div class="trait-card" data-trait="laugh">Your laugh 😄</div>
+                                <div class="trait-card" data-trait="kindness">Your kindness 💝</div>
+                                <div class="trait-card" data-trait="strength">Your strength 💪</div>
+                                <div class="trait-card" data-trait="dreams">Your dreams ✨</div>
+                                <div class="trait-card" data-trait="heart">Your heart 💗</div>
+                            </div>
+                            <span class="sticker sticker-wiggle" data-sticker="🌸" style="bottom: 5%; left: 10%;">🌸</span>
+                            <span class="sticker sticker-bounce" data-sticker="⭐" style="bottom: 5%; right: 10%;">⭐</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 7 - Love Letter -->
+                    <div class="page" data-page="7">
+                        <div class="page-paper letter-page">
+                            <span class="sticker sticker-bounce" data-sticker="💌" style="top: 8%; right: 10%;">💌</span>
+                            <span class="sticker sticker-wiggle" data-sticker="💕" style="top: 15%; left: 8%;">💕</span>
+                            <div class="letter-content">
+                                <h3>My Dearest Love,</h3>
+                                <p>You are the reason my heart beats. The reason I smile. The reason every day feels like a gift.</p>
+                                <p>Thank you for being you. Thank you for choosing me. Thank you for this beautiful love story we're writing together.</p>
+                                <p class="signature">Forever yours,<br>With all my heart ♥</p>
+                            </div>
+                            <span class="sticker sticker-pop" data-sticker="💗" style="bottom: 10%; right: 15%;">💗</span>
+                            <span class="sticker sticker-bounce" data-sticker="🌷" style="bottom: 8%; left: 12%;">🌷</span>
+                        </div>
+                    </div>
+
+                    <!-- Page 8 - Final -->
+                    <div class="page" data-page="8">
+                        <div class="page-paper final-page">
+                            <span class="sticker sticker-pop" data-sticker="❤️" style="top: 15%; left: 20%;">❤️</span>
+                            <span class="sticker sticker-bounce" data-sticker="💕" style="top: 20%; right: 25%;">💕</span>
+                            <span class="sticker sticker-wiggle" data-sticker="💗" style="top: 25%; left: 30%;">💗</span>
+                            <span class="sticker sticker-bounce" data-sticker="💖" style="top: 18%; right: 15%;">💖</span>
+                            <h2 class="final-title">I Love You</h2>
+                            <p class="final-subtitle">Today, tomorrow, and always</p>
+                            <div class="final-stickers">
+                                <span class="sticker sticker-bounce" data-sticker="💕">💕</span>
+                                <span class="sticker sticker-wiggle" data-sticker="💗">💗</span>
+                                <span class="sticker sticker-pop" data-sticker="💖">💖</span>
+                            </div>
+                            <p class="book-end">The End... (of the beginning) ♥</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toc-button" id="tocBtn" title="Table of Contents">📖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table of Contents Modal -->
+    <div class="toc-modal" id="tocModal">
+        <div class="toc-content">
+            <h3>Table of Contents</h3>
+            <div class="toc-list">
+                <button class="toc-item" data-page="1">Chapter 1: The Beginning</button>
+                <button class="toc-item" data-page="2">Chapter 2: Growing Together</button>
+                <button class="toc-item" data-page="3">Chapter 3: Our Favorite Moments</button>
+                <button class="toc-item" data-page="4">Chapter 4: Why I Love You</button>
+                <button class="toc-item" data-page="5">Chapter 5: Our Promises</button>
+                <button class="toc-item" data-page="6">Things I Love About You</button>
+                <button class="toc-item" data-page="7">Love Letter</button>
+                <button class="toc-item" data-page="8">I Love You</button>
+            </div>
+            <button class="toc-close" id="tocClose">Close</button>
+        </div>
+    </div>
+
+    <!-- Sticker Collection Popup -->
+    <div class="sticker-popup" id="stickerPopup">
+        <span class="popup-sticker" id="popupSticker">💕</span>
+        <p class="popup-text" id="popupText">You're so sweet!</p>
+    </div>
+
+    <footer class="footer">
+        <p>Made By Timi with ♥ for the most amazing person</p>
+        <p class="footer-hint">Tap stickers for surprises! Drag stickers to move them! 📌</p>
+        <p class="valentine-date">Valentine's Day 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
